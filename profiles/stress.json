@@ -1,0 +1,48 @@
+{
+  "name": "stress",
+  "scenario": "stress",
+  "path": "/work",
+  "method": "POST",
+  "expected_status": 200,
+  "fixture": "fixture_alpha",
+  "seed": 1729,
+  "vus": 8,
+  "rate": 10,
+  "duration_seconds": 15,
+  "warmup_seconds": 2,
+  "timeout_ms": 1000,
+  "thresholds": {
+    "max_error_rate": 0,
+    "max_p95_ms": 250,
+    "max_p99_ms": 500
+  },
+  "tags": {
+    "suite": "reference"
+  },
+  "stages": [
+    {
+      "duration_seconds": 2,
+      "rate": 20
+    },
+    {
+      "duration_seconds": 3,
+      "rate": 20
+    },
+    {
+      "duration_seconds": 2,
+      "rate": 45
+    },
+    {
+      "duration_seconds": 3,
+      "rate": 45
+    },
+    {
+      "duration_seconds": 2,
+      "rate": 10
+    },
+    {
+      "duration_seconds": 3,
+      "rate": 10
+    }
+  ]
+}

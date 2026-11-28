@@ -1,0 +1,25 @@
+services:
+  target:
+    build: .
+    image: performance-benchmark-target:local
+    pull_policy: never
+    environment:
+      BENCH_TOKEN: ${BENCH_TOKEN:?Set an ephemeral benchmark token}
+    ports:
+      - target: 8080
+        host_ip: "127.0.0.1"
+        protocol: tcp
+    cpus: 1.0
+    mem_limit: 128m
+    pids_limit: 64
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "/target", "-probe"]
+      interval: 2s
+      timeout: 2s
+      retries: 5
+    stop_grace_period: 5s

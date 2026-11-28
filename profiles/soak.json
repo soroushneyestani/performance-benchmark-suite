@@ -1,0 +1,23 @@
+{
+  "name": "soak",
+  "scenario": "soak",
+  "path": "/work",
+  "method": "POST",
+  "expected_status": 200,
+  "fixture": "fixture_alpha",
+  "seed": 1729,
+  "vus": 4,
+  "rate": 12,
+  "duration_seconds": 20,
+  "warmup_seconds": 2,
+  "timeout_ms": 1000,
+  "thresholds": {
+    "max_error_rate": 0,
+    "max_p95_ms": 250,
+    "max_p99_ms": 500
+  },
+  "tags": {
+    "suite": "reference"
+  },
+  "stages": []
+}

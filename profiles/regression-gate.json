@@ -1,0 +1,23 @@
+{
+  "name": "regression-gate",
+  "scenario": "load",
+  "path": "/failure",
+  "method": "GET",
+  "expected_status": 200,
+  "fixture": "fixture_alpha",
+  "seed": 1729,
+  "vus": 2,
+  "rate": 4,
+  "duration_seconds": 3,
+  "warmup_seconds": 0,
+  "timeout_ms": 1000,
+  "thresholds": {
+    "max_error_rate": 0,
+    "max_p95_ms": 250,
+    "max_p99_ms": 500
+  },
+  "tags": {
+    "suite": "reference"
+  },
+  "stages": []
+}
